@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Das Zaunproblem: Problemlösen mit quadratischen Funktionen</title>
+<meta name="claude:search" content="Interaktive Mathe-Lernseite zum Zaunproblem (Extremwertaufgabe mit quadratischer Funktion). Lernende verschieben einen Zaun, lösen die Aufgabe in vier Schritten und bearbeiten Übungen und einen Test. Gartenoptik mit Skizze und Parabel.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3ea;--card:#fff;--ink:#17302a;--line:#c5d3c4;--wood:#9a5b24;--red:#bd2c26;--blue:#1f6fb2;--area:#bfe0b4;--ok:#1d7a45;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111c19;--card:#1a2925;--ink:#e6efe9;--line:#38504a;--wood:#d99a5b;--red:#ff8178;--blue:#78bdf5;--area:#2f5a3a;--ok:#6fd69a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111c19;--card:#1a2925;--ink:#e6efe9;--line:#38504a;--wood:#d99a5b;--red:#ff8178;--blue:#78bdf5;--area:#2f5a3a;--ok:#6fd69a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 16px 60px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.2}
+h1{font-size:2.3rem;margin:.3em 0;color:var(--wood)}
+h2{margin-top:2em}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px;margin:14px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;align-items:center}
+svg{width:100%;height:auto;fill:var(--ink);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--red)}
+input:not([type=range]),select,button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:6px;padding:2px 8px;max-width:100%}
+input:not([type=range]){width:3.6em;text-align:center}
+button{cursor:pointer;margin:4px 6px 4px 0}
+button.main,nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.right{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 18%,var(--card))!important}
+.wrong{border-color:var(--red)!important}
+.fb{font-weight:700;margin:4px 0}
+.scroll{overflow-x:auto}
+td,th{border:1px solid var(--line);padding:5px 10px;text-align:center}
+table{border-collapse:collapse}
+nav{display:flex;flex-wrap:wrap}
+[hidden]{display:none!important}
+#garden{max-width:440px;justify-self:center}
+</style>
+</head>
+<body>
+<main>
+<h1>Das Zaunproblem</h1>
+<p>Deine Kaninchen Flocke und Krümel bekommen ein Freigehege. Im Schuppen liegen <b>12&nbsp;m Zaun</b>. Das Gehege soll rechteckig werden und an der <b>Hauswand</b> liegen, dort brauchst du keinen Zaun. <b>Wie lang müssen die Seiten sein, damit die beiden möglichst viel Platz haben?</b></p>
+
+<div class="box">
+<h3>Probier es aus: Verschiebe den Zaun</h3>
+<input type="range" id="s" min="0.5" max="5.5" step="0.5" value="1" aria-label="Seitenlänge x in Metern">
+<p class="fb" id="val" aria-live="polite"></p>
+<div class="two">
+<svg id="garden" viewBox="0 0 360 255" role="img" aria-label="Skizze des Geheges an der Hauswand"></svg>
+<svg id="graph" viewBox="0 0 360 235" role="img" aria-label="Diagramm: Fläche in Abhängigkeit von x"></svg>
+</div>
+<small id="note"></small>
+</div>
+
+<h2>In vier Schritten zur Lösung</h2>
+<nav id="tabs"></nav>
+
+<section class="box step">
+<h3>1. Verstehen der Aufgabe</h3>
+<div data-group data-tip="Lies die Geschichte oben noch einmal. Die Hauswand ersetzt eine Seite." data-tip2="Suche in der Geschichte die Länge des Zauns. Zähle dann in der Skizze die Seiten mit braunen Zaunlatten. Was gesucht ist, verrät dir die fett gedruckte Frage.">
+<p>Was ist gegeben? Ein Zaun mit der Länge <input data-a="12"> m.</p>
+<p>Wie viele Seiten des Rechtecks brauchen Zaun? <input data-a="3"></p>
+<p>Was ist gesucht? <select data-a="Seitenlängen für die größte Fläche"><option value="">wähle …</option><option>die Länge der Hauswand</option><option>Seitenlängen für die größte Fläche</option><option>der längste Umfang</option></select></p>
+</div>
+</section>
+
+<section class="box step">
+<h3>2. Zerlegen in Teilprobleme</h3>
+<p>Nenne die gesuchte Seite <b style="color:var(--red)">x</b> (siehe Skizze). Rechne erst mit Zahlen, dann findest du den Term.</p>
+<div data-group data-tip="x kommt zweimal vor. Ziehe beide Stücke von 12 m ab. Fläche = Seite mal Seite." data-tip2="Beispiel für x = 1,5: zweite Seite 12 − 2·1,5 = 9, Fläche 1,5·9 = 13,5. Rechne genauso mit 1 und 2 und ersetze dann die Zahl durch x. Zum Plan: Wie heißt der höchste Punkt einer Parabel?">
+<div class="scroll"><table>
+<tr><th>1. Seite (m)</th><th>2. Seite (m)</th><th>Fläche (m²)</th></tr>
+<tr><td>1</td><td>12 − 2·1 = <input data-a="10"></td><td><input data-a="10"></td></tr>
+<tr><td>2</td><td><input data-a="8"></td><td><input data-a="16"></td></tr>
+<tr><td style="color:var(--red)">x</td><td><select data-a="12 − 2x"><option value="">?</option><option>12 − x</option><option>12 − 2x</option><option>6 − x</option></select></td><td><select data-a="x·(12 − 2x)"><option value="">?</option><option>x·(12 − x)</option><option>2x + (12 − 2x)</option><option>x·(12 − 2x)</option></select></td></tr>
+</table></div>
+<p>Plan: Der Graph von A ist eine Parabel. Die größte Fläche findest du am <select data-a="Scheitelpunkt"><option value="">?</option><option>y-Achsenabschnitt</option><option>Scheitelpunkt</option><option>Nullpunkt</option></select>.</p>
+</div>
+</section>
+
+<section class="box step">
+<h3>3. Rechenweg durchführen</h3>
+<p>Bringe A(x) mit der quadratischen Ergänzung in die Scheitelpunktform.</p>
+<div data-group data-tip="Klammere −2 aus. Halbiere die Zahl vor x und quadriere sie." data-tip2="Ähnliches Beispiel: −2x² + 8x = −2·(x² − 4x) = −2·(x² − 4x + 4 − 4) = −2·(x − 2)² + 8, also S(2 | 8). Die 8 entsteht aus −2·(−4). Gehe bei deiner Aufgabe genauso vor.">
+<p>A(x) = x·(12 − 2x) = <input data-a="-2">x² + <input data-a="12">x</p>
+<p>= −2·(x² − <input data-a="6">x)</p>
+<p>= −2·(x² − 6x + <input data-a="9"> − 9)</p>
+<p>= −2·(x − <input data-a="3">)² + <input data-a="18"></p>
+<p>Scheitelpunkt: S( <input data-a="3"> | <input data-a="18"> )</p>
+</div>
+</section>
+
+<section class="box step">
+<h3>4. Rückschau und Antwort</h3>
+<p>Kann das Ergebnis stimmen?</p>
+<div data-group data-tip="Beide Seiten müssen länger als 0 m sein. Wann wird 12 − 2x null?" data-tip2="Setze x = 3 in 12 − 2x ein. Teste auch x = 7: Kann man so ein Gehege bauen? Für den Antwortsatz hilft dein Scheitelpunkt aus Schritt 3: Die erste Zahl ist x, die zweite die Fläche.">
+<p>Für x = 3 ist die zweite Seite <input data-a="6"> m lang.</p>
+<p>Sinnvoll sind nur Werte mit <select data-a="0 < x < 6"><option value="">?</option><option>0 &lt; x &lt; 12</option><option>0 &lt; x &lt; 6</option><option>x &gt; 0</option></select>.</p>
+<p>Antwort: Das Gehege wird am größten, wenn zwei Seiten je <input data-a="3"> m und die dritte <input data-a="6"> m lang sind. Die Fläche ist dann <input data-a="18"> m².</p>
+</div>
+</section>
+
+<section class="box" id="sum" hidden>
+<h2 style="margin-top:.5em">Zusammenfassung</h2>
+<ol>
+<li><b>Verstehen:</b> Was ist gegeben, was ist gesucht?</li>
+<li><b>Zerlegen:</b> Skizze zeichnen, x festlegen, Beispiele rechnen, Funktionsterm aufstellen: A(x) = x·(12 − 2x).</li>
+<li><b>Rechnen:</b> Scheitelpunktform bilden: A(x) = −2(x − 3)² + 18.</li>
+<li><b>Rückschau:</b> Ergebnis prüfen (0 &lt; x &lt; 6) und Antwortsatz schreiben. Die Hauswand muss mindestens 6 m lang sein.</li>
+</ol>
+<p><b>Merke:</b> Bei f(x) = a(x − d)² + e ist S(d | e). Ist a &lt; 0, ist e der größte Wert. Ist a &gt; 0, ist e der kleinste Wert.</p>
+</section>
+
+<h2>Übungsaufgaben</h2>
+<div class="box">
+<h3>A. Mehr Zaun</h3>
+<p>Du hast 20 m Zaun und wieder eine Hauswand.</p>
+<div data-group data-tip="A(x) = x·(20 − 2x)">
+<p>x = <input data-a="5"> m, zweite Seite <input data-a="10"> m, Fläche <input data-a="50"> m²</p>
+</div>
+</div>
+<div class="box">
+<h3>B. Mitten auf der Wiese</h3>
+<p>16 m Zaun, keine Hauswand: Alle vier Seiten brauchen Zaun.</p>
+<div data-group data-tip="Zwei Seiten x und zwei Seiten y: 2x + 2y = 16, also y = 8 − x.">
+<p>x = <input data-a="4"> m, y = <input data-a="4"> m, Fläche <input data-a="16"> m²</p>
+</div>
+</div>
+<div class="box">
+<h3>C. Knobelaufgabe: zwei Gehege</h3>
+<p>24 m Zaun, Hauswand, und eine Trennwand aus Zaun in der Mitte. Es gibt also drei Seiten der Länge x und eine lange Seite y.</p>
+<div data-group data-tip="y = 24 − 3x, also A(x) = −3x² + 24x. Klammere −3 aus.">
+<p>x = <input data-a="4"> m, y = <input data-a="12"> m, Gesamtfläche <input data-a="48"> m²</p>
+</div>
+</div>
+
+<h2>Überprüfe dich</h2>
+<div class="box">
+<div data-group data-test>
+<p>1. 30 m Zaun an der Hauswand. Welche Funktion passt?<br><select data-a="x·(30 − 2x)"><option value="">?</option><option>x·(30 − x)</option><option>x·(30 − 2x)</option><option>x·(15 − 2x)</option></select></p>
+<p>2. Scheitelpunkt von f(x) = −2(x − 4)² + 32?<br>S( <input data-a="4"> | <input data-a="32"> )</p>
+<p>3. Warum hat A ein Maximum?<br><select data-a="Die Parabel ist nach unten geöffnet."><option value="">?</option><option>Der Graph ist eine Gerade.</option><option>Die Parabel ist nach oben geöffnet.</option><option>Die Parabel ist nach unten geöffnet.</option></select></p>
+<p>4. Welche x sind bei 30 m Zaun sinnvoll?<br><select data-a="0 < x < 15"><option value="">?</option><option>0 &lt; x &lt; 15</option><option>0 &lt; x &lt; 30</option><option>15 &lt; x &lt; 30</option></select></p>
+<p>5. Größter Wert von A(x) = −2x² + 28x?<br><input data-a="98"></p>
+</div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id),seen=new Set();let curve=false,term=false;
+const txt=(x,y,t,c)=>`<text x="${x}" y="${y}" text-anchor="middle" style="fill:${c||'var(--ink)'}">${t}</text>`;
+const line=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--line)"/>`;
+const X=v=>35+v*52,Y=a=>205-a*9.5,de=n=>String(n).replace('.',',');
+function draw(){
+ const x=+$('s').value,y=12-2*x,A=x*y,w=y*30,h=x*30,l=180-w/2;
+ seen.add(x);
+ $('val').textContent=`x = ${de(x)} m, zweite Seite = ${de(y)} m`+(curve?`, Fläche = ${de(A)} m²`:'');
+ $('graph').toggleAttribute('hidden',!curve);
+ $('note').textContent=curve?'Die Punkte zeigen deine ausprobierten Stellungen. Sie liegen auf einer Parabel.':'Flächenwerte und Diagramm erscheinen, sobald du Schritt 3 gelöst hast.';
+ $('garden').innerHTML=`<rect width="360" height="40" fill="var(--wood)" opacity=".3"/>${txt(180,25,'Hauswand')}<rect x="${l}" y="40" width="${w}" height="${h}" fill="var(--area)"/><path d="M${l} 40v${h}h${w}v${-h}" fill="none" stroke="var(--wood)" stroke-width="8" stroke-dasharray="5 2"/>${txt(l-10,45+h/2,'x','var(--red)')}${txt(l+w+10,45+h/2,'x','var(--red)')}${txt(180,62+h,'12 − 2x')}`+(term?`<text x="180" y="${w<100||h<25?80+h:45+h/2}" text-anchor="middle" font-weight="700">x·(12 − 2x)</text>`:'');
+ let g=line(35,205,350,205)+line(35,10,35,205)+txt(340,233,'x in m')+txt(70,15,'A in m²');
+ for(let i=0;i<=6;i++)g+=txt(X(i),220,i);
+ for(let a=5;a<=20;a+=5)g+=line(35,Y(a),350,Y(a))+txt(18,Y(a)+4,a);
+ if(curve){let p='';for(let v=0;v<=6.01;v+=.2)p+=`${X(v)},${Y(v*(12-2*v))} `;g+=`<polyline points="${p}" fill="none" stroke="var(--blue)" stroke-width="2"/>`+txt(X(3),Y(18)-9,'S(3 | 18)','var(--blue)')}
+ seen.forEach(v=>g+=`<circle cx="${X(v)}" cy="${Y(v*(12-2*v))}" r="${v==x?7:4}" fill="var(--${v==x?'red':'blue'})"/>`);
+ $('graph').innerHTML=g;
+}
+$('s').oninput=draw;draw();
+
+const steps=[...document.querySelectorAll('.step')],done=new Set();
+function show(i){if(i>0&&!term){term=true;draw()}steps.forEach((s,j)=>s.hidden=i!=j);[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-selected',i==j))}
+const button=(parent,label,fn,cls)=>{const b=document.createElement('button');b.textContent=label;b.className=cls||'';b.onclick=fn;parent.append(b);return b};
+['Verstehen','Zerlegen','Rechnen','Rückschau'].forEach((n,i)=>button($('tabs'),`${i+1}. ${n}`,()=>show(i)));
+show(0);
+
+document.querySelectorAll('[data-group]').forEach(g=>{
+ const fields=[...g.querySelectorAll('[data-a]')],test='test'in g.dataset,step=steps.indexOf(g.closest('.step'));
+ const fb=document.createElement('p');fb.className='fb';fb.setAttribute('aria-live','polite');
+ let next;
+ const ok=f=>f.tagName=='SELECT'?f.value==f.dataset.a:Number(f.value.trim().replace('−','-').replace(',','.')||NaN)==f.dataset.a;
+ function check(){
+  let n=0;
+  fields.forEach(f=>{const r=ok(f);n+=r;f.classList.toggle('right',r);f.classList.toggle('wrong',!r)});
+  const all=n==fields.length;
+  fb.textContent=all?'Alles richtig, stark!':test?`${n} von ${fields.length} Feldern richtig. Verbessere die rot umrandeten und werte erneut aus.`:`${n} von ${fields.length} richtig. Schau dir die roten Felder an.`;
+  if(all&&step>=0){
+   done.add(step);$('tabs').children[step].textContent='✓ '+$('tabs').children[step].textContent.replace('✓ ','');
+   if(step==2){curve=true;draw()}
+   if(step<3){if(!next)next=button(g,`Weiter zu Schritt ${step+2}`,()=>show(step+1),'main')}
+   else{$('sum').hidden=false;fb.textContent='Alles richtig! Unten findest du die Zusammenfassung.'}
+  }
+ }
+ button(g,test?'Test auswerten':'Prüfen',check,'main');
+ if(!test){
+  let hint2;
+  const hint1=button(g,step<0?'Tipp':'Tipp 1',()=>{
+   fb.textContent=g.dataset.tip;
+   if(g.dataset.tip2&&!hint2){hint2=button(g,'Tipp 2',()=>fb.textContent=g.dataset.tip2);hint1.after(hint2)}
+  });
+  if(step<0)button(g,'Lösung zeigen',()=>{fields.forEach(f=>f.value=f.dataset.a);check()});
+ }
+ g.append(fb);
+});
+</script>
+</body>
+</html>
